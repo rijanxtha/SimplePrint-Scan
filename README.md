@@ -63,3 +63,76 @@ android {
         </activity>
     </application>
 </manifest>
+package com.rijan.simpleprintscan
+
+import android.app.Activity
+import android.os.Bundle
+import android.graphics.Typeface
+import android.view.Gravity
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.Toast
+
+class MainActivity : Activity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val layout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setPadding(32, 32, 32, 32)
+        }
+
+        val title = TextView(this).apply {
+            text = "SimplePrint Scan"
+            textSize = 28f
+            setTypeface(null, Typeface.BOLD)
+            gravity = Gravity.CENTER
+        }
+
+        val subtitle = TextView(this).apply {
+            text = "Print and scan with your Canon G2010"
+            textSize = 16f
+            gravity = Gravity.CENTER
+        }
+
+        val printButton = Button(this).apply {
+            text = "PRINT"
+            textSize = 18f
+            setOnClickListener {
+                Toast.makeText(
+                    this@MainActivity,
+                    "Printing feature coming soon",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+
+        val scanButton = Button(this).apply {
+            text = "SCAN"
+            textSize = 18f
+            setOnClickListener {
+                Toast.makeText(
+                    this@MainActivity,
+                    "Scanning feature coming soon",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+
+        layout.addView(title)
+        layout.addView(subtitle)
+
+        layout.addView(printButton, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, 65
+        ).apply { topMargin = 48 })
+
+        layout.addView(scanButton, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, 65
+        ).apply { topMargin = 20 })
+
+        setContentView(layout)
+    }
+}
